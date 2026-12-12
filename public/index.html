@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7fb">
+  <title>SiteAudit — Website SEO Analyzer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/vendor/chart.js/chart.umd.js" defer></script>
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="SiteAudit home"><span class="brand-mark">S</span><span>site<span class="brand-light">audit</span></span></a>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="navigation" aria-label="Main navigation">
+        <button class="nav-item active" data-view="overview"><span class="nav-icon">◫</span>Overview</button>
+        <button class="nav-item" data-view="images"><span class="nav-icon">▧</span>Image Alt Tags</button>
+        <button class="nav-item" data-view="links"><span class="nav-icon">↗</span>Broken Links</button>
+        <button class="nav-item" data-view="meta"><span class="nav-icon">◈</span>Meta Tags</button>
+        <button class="nav-item" data-view="headings"><span class="nav-icon">≡</span>Headings</button>
+        <button class="nav-item" data-view="technical"><span class="nav-icon">⌘</span>Technical SEO</button>
+        <button class="nav-item" data-view="performance"><span class="nav-icon">◷</span>Performance</button>
+        <button class="nav-item" data-view="sitemap"><span class="nav-icon">⌗</span>Sitemap &amp; Robots</button>
+        <button class="nav-item" data-view="recommendations"><span class="nav-icon">✳</span>Recommendations</button>
+        <button class="nav-item" data-view="exports"><span class="nav-icon">⇩</span>Export Reports</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="privacy-note"><span class="privacy-dot"></span><span>Public websites only<br><small>Private networks are blocked</small></span></div>
+        <button class="theme-toggle" id="themeToggle"><span>◐</span> Toggle appearance</button>
+        <div class="sidebar-footer">SITEAUDIT <span>v1.0</span></div>
+      </div>
+    </aside>
+    <main class="main">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Open navigation">☰</button>
+        <div class="breadcrumbs">Workspace <span>/</span> <strong id="breadcrumb">Overview</strong></div>
+        <div class="top-actions"><span class="secure-label"><span>●</span> Safe scanning enabled</span><button class="avatar" aria-label="Account">SA</button></div>
+      </header>
+      <section class="content">
+        <div class="page-heading">
+          <div><p class="eyebrow">SEARCH EXPERIENCE MONITORING</p><h1 id="pageTitle">Website overview</h1><p class="subtitle" id="pageSubtitle">Understand your website's SEO health at a glance.</p></div>
+          <button class="button button-quiet" id="newAuditButton">＋ New audit</button>
+        </div>
+
+        <section class="scan-panel" id="scanPanel">
+          <div class="scan-intro"><span class="scan-icon">⌕</span><div><h2>Start with a website URL</h2><p>We’ll crawl public pages and surface actionable SEO opportunities.</p></div></div>
+          <form id="auditForm" class="scan-form">
+            <label class="sr-only" for="siteUrl">Website URL</label>
+            <div class="url-input-wrap"><span class="url-prefix">↗</span><input id="siteUrl" type="url" required placeholder="https://example.com" autocomplete="url"><button class="button button-primary" type="submit" id="scanButton">Start SEO audit <span>→</span></button></div>
+            <div class="scan-options">
+              <label class="radio-option"><input type="radio" name="scope" value="site" checked><span>Entire website</span></label>
+              <label class="radio-option"><input type="radio" name="scope" value="page"><span>Single page</span></label>
+              <label class="radio-option"><input type="checkbox" id="renderJavaScript"><span>Render JavaScript</span></label>
+              <label class="limit-option">Page limit <input id="pageLimit" type="number" min="1" max="200" value="25"></label>
+              <span class="scan-note">Crawl limits are capped at 200 pages</span>
+            </div>
+          </form>
+          <div id="progressWrap" class="progress-wrap" hidden><div class="progress-top"><span id="progressLabel">Preparing secure crawl…</span><span id="progressCount">0 pages</span></div><div class="progress-track"><span id="progressBar"></span></div></div>
+          <div id="errorBanner" class="error-banner" hidden></div>
+        </section>
+
+        <section id="emptyState" class="empty-state"><div class="empty-graphic"><span>◎</span><i>✳</i></div><h2>Your next audit starts here</h2><p>Enter a public website above to discover technical issues, broken links and image accessibility gaps.</p><div class="empty-points"><span>✓ Real-time crawl</span><span>✓ Actionable findings</span><span>✓ Exportable reports</span></div></section>
+
+        <div id="reportArea" hidden>
+          <section class="report-meta"><div><span class="live-dot"></span><strong id="reportDomain">—</strong><span class="muted" id="reportDetails"></span></div><span id="reportDate" class="muted"></span></section>
+          <div id="overviewContent">
+            <section class="summary-grid">
+              <article class="card score-card"><div class="card-top"><span>SEO HEALTH SCORE</span><span class="info-dot" title="Starts at 100. Each error deducts 5 points and each warning deducts 2, per detected occurrence.">i</span></div><div class="score-row"><div class="score-ring" id="scoreRing"><div><strong id="scoreValue">—</strong><small>/ 100</small></div></div><div><strong id="scoreLabel">Awaiting audit</strong><p id="scoreDescription">Scan a site to see its score.</p></div></div><div class="score-foot">Transparent scoring <button class="text-button" id="scoringInfo">How it works ↗</button></div></article>
+              <article class="card metric-card"><div class="metric-head"><span class="metric-icon blue">▣</span><span class="metric-label">Pages scanned</span></div><strong class="metric-value" id="pagesValue">—</strong><span class="metric-caption">HTML pages analyzed</span></article>
+              <article class="card metric-card"><div class="metric-head"><span class="metric-icon violet">▧</span><span class="metric-label">Images found</span></div><strong class="metric-value" id="imagesValue">—</strong><span class="metric-caption" id="missingAltCaption">Alt text coverage</span></article>
+              <article class="card metric-card"><div class="metric-head"><span class="metric-icon red">↗</span><span class="metric-label">Broken links</span></div><strong class="metric-value" id="brokenLinksValue">—</strong><span class="metric-caption">Confirmed HTTP errors</span></article>
+              <article class="card metric-card"><div class="metric-head"><span class="metric-icon orange">◈</span><span class="metric-label">Critical issues</span></div><strong class="metric-value" id="criticalValue">—</strong><span class="metric-caption">Errors requiring attention</span></article>
+            </section>
+            <section class="secondary-metrics"><div class="mini-stat"><span class="mini-dot orange"></span><span>Missing meta titles</span><strong id="missingTitlesValue">—</strong></div><div class="mini-stat"><span class="mini-dot orange"></span><span>Missing descriptions</span><strong id="missingDescriptionsValue">—</strong></div><div class="mini-stat"><span class="mini-dot green"></span><span>Checks passed</span><strong id="passedValue">—</strong></div><div class="mini-stat"><span class="mini-dot orange"></span><span>Warnings</span><strong id="warningsValue">—</strong></div></section>
+            <section class="dashboard-grid">
+              <article class="card chart-card"><div class="section-title"><div><h2>Issue distribution</h2><p>Findings grouped by severity</p></div><span class="chart-period">CURRENT AUDIT</span></div><div class="chart-holder"><canvas id="issuesChart" aria-label="Issue distribution chart"></canvas></div></article>
+              <article class="card chart-card"><div class="section-title"><div><h2>Audit checklist</h2><p>Checks based on pages crawled</p></div></div><div id="checklist" class="checklist"></div></article>
+            </section>
+            <section class="card issue-card"><div class="section-title issue-title"><div><h2>Priority recommendations</h2><p>The most important opportunities from this crawl</p></div><button class="text-button jump-view" data-target="recommendations">View all recommendations →</button></div><div id="topRecommendations" class="recommendation-list"></div></section>
+          </div>
+          <section id="tableView" hidden>
+            <div class="card table-card"><div class="section-title table-heading"><div><h2 id="tableTitle">Audit results</h2><p id="tableDescription">Search, filter and inspect crawl findings.</p></div><button class="button button-primary compact" id="tableExport">Export report</button></div>
+              <div class="filters"><input id="tableSearch" type="search" placeholder="Search pages, URLs or issue text…"><select id="severityFilter"><option value="">All severities</option><option value="error">Errors</option><option value="warning">Warnings</option></select><select id="typeFilter"><option value="">All issue types</option></select></div>
+              <div class="table-wrap"><table><thead id="tableHead"></thead><tbody id="tableBody"></tbody></table><div id="noRows" class="no-rows" hidden>No results match these filters.</div></div><div class="table-foot" id="tableFoot"></div>
+            </div>
+          </section>
+        </div>
+        <footer class="content-footer">SiteAudit analyzes publicly accessible pages only. Findings are crawl-time observations, not a search ranking guarantee.</footer>
+      </section>
+    </main>
+  </div>
+  <div class="modal" id="imageModal" hidden><div class="modal-backdrop" data-close-modal></div><div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><button class="modal-close" data-close-modal aria-label="Close preview">×</button><h2 id="modalTitle">Image preview</h2><img id="modalImage" src="" alt=""><dl id="modalDetails"></dl></div></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
